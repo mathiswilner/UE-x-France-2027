@@ -29,7 +29,7 @@ def _hero():
         style={"textAlign": "center", "paddingTop": "40px", "paddingBottom": "40px"},
         children=[
             html.P(
-                "Chaque année, la France verse à l'Union européenne :",
+                "Chaque année, la contribution nette de la France à l'Union européenne est de :",
                 style={"color": C["text_secondary"], "fontSize": "1.1em", "marginBottom": "8px", "fontFamily": FONT},
             ),
             html.H1(
