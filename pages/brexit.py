@@ -37,7 +37,7 @@ def _header():
             }),
             html.P(
                 "Le 23 juin 2016, les Britanniques ont voté pour quitter l'Union européenne. "
-                "Neuf ans plus tard, voici le bilan.",
+                "Voici ce que mesurent les études disponibles.",
                 style={
                     "color": C["text_secondary"], "fontSize": "1.1em",
                     "lineHeight": "1.6", "fontFamily": FONT,
@@ -59,14 +59,14 @@ def _compteur():
         },
         children=[
             html.P(
-                "Depuis le Brexit, l'économie britannique a perdu l'équivalent de :",
+                "En 2025, à cause du Brexit, le PIB britannique par habitant serait inférieur de :",
                 style={
                     "color": C["text_secondary"], "fontSize": "1em",
                     "marginBottom": "8px", "fontFamily": FONT,
                 },
             ),
             html.P(
-                "140 milliards de livres par an",
+                "6 à 8%",
                 style={
                     "color": C["rouge_marianne"], "fontSize": "2.8em",
                     "fontWeight": "800", "margin": "0 0 8px 0",
@@ -74,15 +74,15 @@ def _compteur():
                 },
             ),
             html.P(
-                "soit environ 4 000 livres par ménage et par an",
+                "à ce qu'il aurait été sans le Brexit",
                 style={
                     "color": C["text"], "fontSize": "1.2em",
                     "fontWeight": "600", "marginBottom": "12px", "fontFamily": FONT,
                 },
             ),
             html.P(
-                "Estimation basée sur un PIB inférieur de 6 à 8% à ce qu'il aurait été sans Brexit "
-                "(Bloom et al., NBER, 2025).",
+                "Bloom et al., NBER, 2025. D'autres estimations sont plus basses : l'organisme budgétaire britannique (OBR) "
+                "retient une perte de productivité de 4% à long terme.",
                 style={
                     "color": C["muted"], "fontSize": "0.85em", "fontFamily": FONT,
                 },
@@ -93,11 +93,11 @@ def _compteur():
 
 def _indicateurs():
     indicateurs = [
-        {"label": "PIB par habitant", "value": "-6 à 8%", "remaining": "93%", "detail": "Bien au-delà des prévisions initiales de -4%"},
-        {"label": "Investissement", "value": "-12 à 18%", "remaining": "85%", "detail": "Les entreprises ont gelé leurs projets"},
-        {"label": "Commerce avec l'UE", "value": "-15 à 25%", "remaining": "80%", "detail": "Nouvelles barrières douanières et réglementaires"},
-        {"label": "Productivité", "value": "-3 à 4%", "remaining": "96%", "detail": "Perte d'accès aux talents et aux chaînes de valeur"},
-        {"label": "Emploi", "value": "-3 à 4%", "remaining": "96%", "detail": "Pénuries de main-d'oeuvre dans plusieurs secteurs"},
+        {"label": "PIB par habitant", "value": "-6 à 8%", "remaining": "93%", "detail": "Les prévisions tablaient en moyenne sur -4% à long terme"},
+        {"label": "Investissement", "value": "-12 à 18%", "remaining": "85%", "detail": "Une longue période d'incertitude a pesé sur les projets"},
+        {"label": "Commerce extérieur", "value": "-15%", "remaining": "85%", "detail": "Hypothèse de long terme de l'OBR, tous partenaires confondus"},
+        {"label": "Productivité", "value": "-3 à 4%", "remaining": "96%", "detail": "Du temps de direction et des moyens détournés vers la préparation du Brexit"},
+        {"label": "Emploi", "value": "-3 à 4%", "remaining": "96%", "detail": "Par rapport à un scénario sans Brexit"},
     ]
 
     return html.Div([
@@ -115,7 +115,7 @@ def _indicateurs():
             },
             children=[
                 html.P(
-                    "Impact observé du Brexit sur l'économie britannique (2025)",
+                    "Impact estimé du Brexit sur l'économie britannique",
                     style={
                         "color": C["text"], "fontSize": "14px", "fontWeight": "700",
                         "marginBottom": "24px", "fontFamily": FONT,
@@ -125,8 +125,8 @@ def _indicateurs():
             ],
         ),
         html.P(
-            "Sources : Bloom, Bunn, Chen, Mizen, Smietanka & Thwaites (NBER, 2025), "
-            "OBR, UK in a Changing Europe",
+            "Sources : Bloom, Bunn, Mizen, Smietanka & Thwaites (NBER, 2025) ; "
+            "OBR (mars 2026) pour le commerce",
             style={"color": C["muted"], "fontSize": "12px", "fontFamily": FONT},
         ),
     ])
@@ -182,24 +182,16 @@ def _indicateur_bar(ind):
 def _promesses_vs_realite():
     comparaisons = [
         {
-            "promesse": "350 millions de livres par semaine pour le NHS",
-            "realite": "Le NHS traverse sa pire crise historique. Les listes d'attente ont explosé.",
-        },
-        {
             "promesse": "Des accords commerciaux fantastiques avec le monde entier",
-            "realite": "Les accords signés représentent +0,5% de PIB, contre un coût de -6 à 8%.",
+            "realite": "Selon l'OBR, ces accords n'ont probablement pas d'effet notable sur l'économie.",
         },
         {
             "promesse": "Reprendre le contrôle de l'immigration",
-            "realite": "L'immigration nette a augmenté après le Brexit, atteignant un record en 2023.",
-        },
-        {
-            "promesse": "L'économie va prospérer hors de l'UE",
-            "realite": "Le Royaume-Uni est passé derrière la France en PIB nominal.",
+            "realite": "L'immigration nette a atteint un record de 944 000 personnes sur un an en mars 2023, avant de retomber à 171 000 en 2025.",
         },
         {
             "promesse": "L'impact sera limité, entre -1 et -2% du PIB",
-            "realite": "Impact réel : -6 à 8%, et les effets continuent de s'aggraver.",
+            "realite": "Estimation du NBER en 2025 : -6 à 8%, avec un effet qui s'est accumulé peu à peu.",
         },
     ]
 
@@ -239,7 +231,7 @@ def _promesses_vs_realite():
                             "backgroundColor": "#FEF4F4",
                         },
                         children=[
-                            html.P("RÉALITÉ (2025)", style={
+                            html.P("CE QU'ON OBSERVE", style={
                                 "color": C["rouge_marianne"], "fontSize": "10px", "fontWeight": "700",
                                 "letterSpacing": "1px", "margin": "0 0 6px 0", "fontFamily": FONT,
                             }) if idx == 0 else html.Span(),
@@ -254,7 +246,7 @@ def _promesses_vs_realite():
             for idx, c in enumerate(comparaisons)
         ]),
         html.P(
-            "Sources : BBC, Financial Times, ONS, OBR, Full Fact",
+            "Sources : NBER (2025), OBR (mars 2026), Migration Observatory (université d'Oxford)",
             style={"color": C["muted"], "fontSize": "12px", "marginTop": "12px", "fontFamily": FONT},
         ),
     ])
@@ -291,9 +283,9 @@ def _et_la_france():
                 ),
                 _france_card(
                     "Commerce intra-UE",
-                    "60% des exports françaises vont vers l'UE, contre 45% pour le Royaume-Uni avant le Brexit.",
-                    "L'économie française est plus dépendante du marché unique que ne l'était l'économie "
-                    "britannique.",
+                    "54% des exportations françaises de biens allaient vers l'UE en décembre 2025 (Eurostat).",
+                    "Au Royaume-Uni, la part de l'UE dans les exportations (biens et services) "
+                    "varie entre 41 et 44% depuis 2015.",
                 ),
             ],
         ),
@@ -301,9 +293,10 @@ def _et_la_france():
             style=CARD_ALERT,
             children=[
                 html.P(
-                    "Un Frexit serait au moins aussi coûteux que le Brexit, probablement davantage. "
-                    "Selon les scénarios, la perte se situerait entre 54 et 189 milliards d'euros sur 10 ans, "
-                    "soit entre 750 et 2 650 euros par ménage et par an.",
+                    "Le CEPII estime que perdre le marché unique coûterait à la France 3,4% de PIB avec un accord "
+                    "de libre-échange, et 4,2% sans accord, soit environ 100 à 125 milliards d'euros par an. "
+                    "Avec des hypothèses plus prudentes, la perte serait de 1,2 à 1,4%. "
+                    "Ces chiffres ne comptent pas le coût d'une sortie de l'euro.",
                     style={
                         "color": C["text"], "fontSize": "15px", "lineHeight": "1.8",
                         "margin": "0", "fontWeight": "500", "fontFamily": FONT,
@@ -352,16 +345,15 @@ def _citation():
         },
         children=[
             html.P(
-                "« Les économistes avaient globalement raison sur la direction et l'ordre de grandeur "
-                "de l'impact à long terme, mais ils ont sous-estimé à quel point le processus serait "
-                "prolongé et les coûts d'ajustement persistants. »",
+                "Les prévisions des économistes étaient justes à un horizon de cinq ans, "
+                "mais elles ont sous-estimé l'impact sur dix ans.",
                 style={
                     "color": C["text"], "fontSize": "16px", "lineHeight": "1.8",
-                    "fontStyle": "italic", "marginBottom": "12px", "fontFamily": FONT,
+                    "marginBottom": "12px", "fontFamily": FONT,
                 },
             ),
             html.P(
-                "Bloom, Bunn, Mizen, Smietanka & Thwaites, NBER, 2025",
+                "D'après Bloom, Bunn, Mizen, Smietanka & Thwaites, NBER, 2025",
                 style={
                     "color": C["muted"], "fontSize": "13px",
                     "margin": "0", "fontFamily": FONT,

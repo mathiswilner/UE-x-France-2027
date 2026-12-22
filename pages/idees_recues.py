@@ -11,21 +11,22 @@ IDEES = [
         "id": "cout",
         "num": "01",
         "affirmation": "L'Europe nous coûte 10 milliards par an",
-        "verdict": "C'est vrai. Mais c'est une fraction de l'équation.",
+        "verdict": "C'est le bon ordre de grandeur. Mais ce n'est qu'une partie de l'équation.",
         "contenu": [
             {
                 "type": "texte",
                 "text": (
-                    "La France verse environ 10 milliards d'euros nets au budget de l'UE chaque année. "
-                    "Ce chiffre est exact et personne ne le conteste."
+                    "En 2025, la contribution nette de la France au budget de l'UE a été de 9,5 milliards d'euros, "
+                    "après 7,9 milliards en 2024. Ce solde tient déjà compte des 16,4 milliards "
+                    "dépensés par l'UE en France, dont 9,5 milliards pour la PAC."
                 ),
             },
             {
                 "type": "alerte",
                 "text": (
-                    "Mais les bénéfices économiques liés au marché unique, aux investissements étrangers, "
-                    "à l'euro et aux programmes européens sont estimés à 151 milliards d'euros par an. "
-                    "Soit un ratio de 1 pour 15."
+                    "Mais ce solde ne dit rien des effets du marché unique sur l'économie. Le CEPII les estime "
+                    "à 3,4% de PIB pour la France, soit environ 100 milliards d'euros par an. "
+                    "Avec des hypothèses plus prudentes, le gain est de 1,2%, soit environ 36 milliards."
                 ),
             },
             {
@@ -36,7 +37,7 @@ IDEES = [
             },
             {
                 "type": "source",
-                "text": "Sources : Commission européenne, CEPII (Mayer, Vicard & Zignago, 2018), BCE (2025)",
+                "text": "Sources : Sénat (rapport sur le PLF 2027), CEPII (Mayer, Vicard & Zignago, 2018), Insee (PIB 2025)",
             },
         ],
     },
@@ -44,37 +45,26 @@ IDEES = [
         "id": "euro",
         "num": "02",
         "affirmation": "L'euro nous a appauvris",
-        "verdict": "79% des Français soutiennent l'euro. C'est un record.",
+        "verdict": "82% des habitants de la zone euro soutiennent la monnaie unique.",
         "contenu": [
             {
                 "type": "texte",
                 "text": (
-                    "L'euro permet à la France d'emprunter à des taux 0,5 à 2 points plus bas "
-                    "que si elle avait sa propre monnaie. C'est un avantage considérable."
+                    "Avec l'euro, il n'y a plus de frais de change ni de risque de dévaluation "
+                    "entre la France et ses principaux partenaires commerciaux."
                 ),
-            },
-            {
-                "type": "chiffre",
-                "label": "Sur un crédit immobilier de 200 000 euros sur 20 ans",
-                "value": "20 000 à 80 000 euros d'économie",
-                "color": C["vert"],
-            },
-            {
-                "type": "chiffre",
-                "label": "Économie annuelle pour l'État sur les intérêts de la dette",
-                "value": "~25 milliards d'euros",
-                "color": C["vert"],
             },
             {
                 "type": "texte",
                 "text": (
-                    "Sans l'euro, la France serait exposée aux crises de change, à la spéculation "
-                    "sur sa monnaie et à des taux d'intérêt bien plus élevés."
+                    "L'effet de l'euro sur les taux d'intérêt et le pouvoir d'achat dépend beaucoup "
+                    "des hypothèses retenues. Faute d'estimation assez solide pour la France, "
+                    "ce site n'affiche pas de montant."
                 ),
             },
             {
                 "type": "source",
-                "text": "Sources : Eurobaromètre (2025), BCE, Banque de France",
+                "text": "Source : Eurobaromètre Standard 105 (printemps 2026)",
             },
         ],
     },
@@ -88,12 +78,12 @@ IDEES = [
                 "type": "texte",
                 "text": (
                     "Le 23 juin 2016, les Britanniques ont voté pour quitter l'Union européenne. "
-                    "Neuf ans plus tard, le bilan est sans appel."
+                    "Une étude publiée en 2025 par le NBER mesure les effets économiques."
                 ),
             },
             {
                 "type": "chiffre",
-                "label": "Impact du Brexit sur le PIB britannique",
+                "label": "Impact du Brexit sur le PIB britannique par habitant",
                 "value": "-6 à 8%",
                 "color": C["rouge_marianne"],
             },
@@ -107,13 +97,14 @@ IDEES = [
                 "type": "alerte",
                 "text": (
                     "Et le Royaume-Uni n'était ni dans l'euro, ni dans Schengen. "
-                    "La France y est. Un Frexit serait donc encore plus disruptif. "
-                    "Coût estimé : entre 750 et 2 650 euros de perte par ménage et par an."
+                    "La France y est, ce qui rendrait une sortie plus complexe. "
+                    "Pour le seul marché unique, le CEPII estime la perte pour la France à 3,4% de PIB avec un accord "
+                    "de libre-échange, et à 4,2% sans accord."
                 ),
             },
             {
                 "type": "source",
-                "text": "Sources : Bloom et al. (NBER, 2025), OBR, UK in a Changing Europe",
+                "text": "Sources : Bloom et al. (NBER, 2025), CEPII (Mayer, Vicard & Zignago, 2018)",
             },
         ],
     },
@@ -121,33 +112,32 @@ IDEES = [
         "id": "immigration",
         "num": "04",
         "affirmation": "L'Europe, c'est de l'immigration incontrôlée",
-        "verdict": "L'immigration extra-européenne reste une compétence nationale.",
+        "verdict": "Les titres de séjour de longue durée restent décidés par la France.",
         "contenu": [
             {
                 "type": "texte",
                 "text": (
-                    "La libre circulation intra-UE concerne principalement des actifs qualifiés "
-                    "qui contribuent à l'économie française : médecins, ingénieurs, saisonniers agricoles, "
-                    "chercheurs."
+                    "La libre circulation permet aux citoyens de l'UE de vivre et de travailler en France, "
+                    "et aux Français de faire de même dans les autres pays de l'UE."
                 ),
             },
             {
                 "type": "texte",
                 "text": (
-                    "L'immigration extra-européenne (hors UE) reste une compétence nationale. "
-                    "Chaque pays contrôle ses propres frontières extérieures et délivre ses propres visas."
+                    "Pour les personnes venant de pays hors UE, la compétence est partagée. L'asile et les visas "
+                    "de court séjour suivent des règles communes. En revanche, chaque pays décide du nombre "
+                    "de travailleurs étrangers qu'il admet."
                 ),
             },
             {
                 "type": "alerte",
                 "text": (
-                    "D'ailleurs, 77% des Français souhaitent une politique commune de migration "
-                    "au niveau européen, soit plus d'Europe sur ce sujet, pas moins."
+                    "71% des citoyens de l'UE sont favorables à une politique migratoire commune."
                 ),
             },
             {
                 "type": "source",
-                "text": "Sources : Eurobaromètre (2025), Eurostat, Ministère de l'Intérieur",
+                "text": "Sources : Institut Jacques Delors (2025, d'après l'Eurobaromètre), traité sur le fonctionnement de l'UE (art. 77 à 79)",
             },
         ],
     },
@@ -155,19 +145,19 @@ IDEES = [
         "id": "pouvoir",
         "num": "05",
         "affirmation": "On n'a aucun pouvoir de décision dans l'UE",
-        "verdict": "La France est le 2e pays le plus influent de l'Union.",
+        "verdict": "La France a la 2e délégation du Parlement européen.",
         "contenu": [
             {
                 "type": "texte",
                 "text": (
-                    "La France dispose d'un arsenal d'influence considérable dans les institutions européennes."
+                    "La France pèse dans toutes les grandes institutions européennes."
                 ),
             },
             {
                 "type": "liste",
                 "items": [
                     "Droit de veto au Conseil sur les sujets clés (fiscalité, défense, traités)",
-                    "79 eurodéputés sur 720 au Parlement européen",
+                    "81 eurodéputés sur 720 au Parlement européen",
                     "Un Commissaire européen dans le collège",
                     "Co-fondatrice de l'UE, poids historique et symbolique",
                     "Seul pays de l'UE avec un siège permanent au Conseil de sécurité de l'ONU",
@@ -176,8 +166,8 @@ IDEES = [
             {
                 "type": "alerte",
                 "text": (
-                    "Quitter l'UE ne rend pas de souveraineté. Le Royaume-Uni doit désormais "
-                    "accepter les normes européennes pour exporter vers l'UE, sans avoir voix au chapitre."
+                    "Quitter l'UE a aussi un coût en influence. Les entreprises britanniques doivent toujours "
+                    "respecter les normes européennes pour exporter vers l'UE, mais leur pays ne participe plus à leur élaboration."
                 ),
             },
             {

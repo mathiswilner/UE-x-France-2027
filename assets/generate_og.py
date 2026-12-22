@@ -14,16 +14,16 @@ font_small = ImageFont.load_default(size=24)
 draw.text((60, 50), "LE PRIX DU", fill="#FFFFFF", font=font_med)
 draw.text((60, 90), "FREXIT", fill="#E1000F", font=font_big)
 
-# 10 milliards en gris discret
-draw.text((60, 210), "10 milliards.", fill="#666699", font=font_med)
-draw.text((60, 250), "C'est ce que la France verse a l'UE.", fill="#666699", font=font_small)
+# Contribution nette en gris discret
+draw.text((60, 210), "9,5 milliards.", fill="#666699", font=font_med)
+draw.text((60, 250), "C'est la contribution nette de la France a l'UE en 2025.", fill="#666699", font=font_small)
 
-# 151 milliards en blanc bien visible
-draw.text((60, 320), "151 milliards.", fill="#FFFFFF", font=font_big)
-draw.text((60, 400), "C'est ce que l'UE rapporte a la France.", fill="#CCCCCC", font=font_small)
+# 100 milliards en blanc bien visible
+draw.text((60, 320), "~100 milliards.", fill="#FFFFFF", font=font_big)
+draw.text((60, 400), "C'est ce que le marche unique apporte a la France chaque annee.", fill="#CCCCCC", font=font_small)
 
 # Punchline
-draw.text((60, 500), "Pour 1 euro verse, 15 euros de retour, directs et indirects.", fill="#FFFFFF", font=font_med)
+draw.text((60, 500), "Sources : Senat, CEPII, Insee.", fill="#FFFFFF", font=font_med)
 
 img.save("assets/og-image.png")
 print("Image sauvegardee")

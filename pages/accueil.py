@@ -2,7 +2,7 @@ from dash import html, dcc, register_page
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from styles import C, CARD, CARD_HIGHLIGHT, CARD_ALERT, GC, FONT
-from data.estimates import CONTRIBUTION_NETTE, BENEFICE_TOTAL, RATIO, GAIN_PIB
+from data.estimates import CONTRIBUTION_NETTE, GAIN_BAS, GAIN_HAUT, RETOURS_UE, nombre
 
 register_page(__name__, path="/", name="Accueil")
 
@@ -29,11 +29,11 @@ def _hero():
         style={"textAlign": "center", "paddingTop": "40px", "paddingBottom": "40px"},
         children=[
             html.P(
-                "Chaque année, la contribution nette de la France à l'Union européenne est de :",
+                "En 2025, la contribution nette de la France au budget de l'Union européenne a été de :",
                 style={"color": C["text_secondary"], "fontSize": "1.1em", "marginBottom": "8px", "fontFamily": FONT},
             ),
             html.H1(
-                "10 milliards d'euros.",
+                "9,5 milliards d'euros.",
                 style={
                     "color": C["rouge_marianne"], "fontSize": "3.5em",
                     "fontWeight": "800", "margin": "0 0 24px 0",
@@ -41,11 +41,11 @@ def _hero():
                 },
             ),
             html.P(
-                "Beaucoup connaissent ce chiffre. Personne ne connaît celui-ci :",
+                "Beaucoup connaissent cet ordre de grandeur. Moins connaissent celui-ci :",
                 style={"color": C["text_secondary"], "fontSize": "1.1em", "marginBottom": "8px", "fontFamily": FONT},
             ),
             html.H1(
-                "151 milliards d'euros.",
+                "Environ 100 milliards d'euros.",
                 style={
                     "color": C["bleu_france"], "fontSize": "3.5em",
                     "fontWeight": "800", "margin": "0 0 24px 0",
@@ -53,7 +53,7 @@ def _hero():
                 },
             ),
             html.P(
-                "C'est ce que l'Union européenne rapporte à la France. Chaque année.",
+                "C'est la richesse que le marché unique apporte à la France chaque année, selon le CEPII.",
                 style={
                     "color": C["text"], "fontSize": "1.2em",
                     "fontWeight": "600", "marginBottom": "16px", "fontFamily": FONT,
@@ -67,10 +67,18 @@ def _hero():
                 },
                 children=[
                     html.Span(
-                        "Pour 1 euro versé, la France récupère 15 euros en bénéfices économiques.",
+                        "Un gain de PIB environ dix fois supérieur à la contribution nette.",
                         style={"color": C["bleu_france"], "fontSize": "1em", "fontWeight": "600", "fontFamily": FONT},
                     ),
                 ],
+            ),
+            html.P(
+                "Ces deux montants ne sont pas de même nature : le premier est un solde budgétaire, "
+                "le second un supplément de PIB estimé par un modèle économique. "
+                "Selon les hypothèses, il va de " + nombre(GAIN_BAS) + " à " + nombre(GAIN_HAUT)
+                + " milliards d'euros par an.",
+                style={"color": C["text_secondary"], "fontSize": "13px", "lineHeight": "1.6",
+                       "maxWidth": "620px", "margin": "16px auto 0 auto", "fontFamily": FONT},
             ),
         ],
     )
@@ -78,14 +86,14 @@ def _hero():
 
 def _kpis():
     kpis = [
-        {"label": "Contribution nette", "value": "-" + str(CONTRIBUTION_NETTE) + " Mds euros/an",
-         "detail": "Versée au budget de l'UE", "color": C["rouge_marianne"]},
-        {"label": "Bénéfices économiques", "value": "+" + str(int(BENEFICE_TOTAL)) + " Mds euros/an",
-         "detail": "Marché unique, IDE, euro, PAC, recherche", "color": C["vert"]},
-        {"label": "Ratio bénéfice / coût", "value": "x" + str(int(RATIO)),
-         "detail": "Pour chaque euro de contribution nette", "color": C["bleu_france"]},
-        {"label": "Gain cumulé de PIB", "value": "+" + str(round(GAIN_PIB, 1)) + "%",
-         "detail": "Par rapport à un scénario hors UE (2000-2025)", "color": C["bleu_france"]},
+        {"label": "Contribution nette", "value": nombre(CONTRIBUTION_NETTE, 1) + " Mds euros",
+         "detail": "En 2025, une fois déduits les fonds reçus (Sénat)", "color": C["rouge_marianne"]},
+        {"label": "Gain du marché unique", "value": "+3,4% de PIB",
+         "detail": "Estimation principale du CEPII (2018)", "color": C["vert"]},
+        {"label": "Fourchette du gain", "value": nombre(GAIN_BAS) + " à " + nombre(GAIN_HAUT) + " Mds euros",
+         "detail": "Par an, selon les hypothèses du modèle", "color": C["bleu_france"]},
+        {"label": "Fonds européens reçus", "value": nombre(RETOURS_UE, 1) + " Mds euros",
+         "detail": "Dépensés en France en 2025, déjà déduits de la contribution nette", "color": C["bleu_france"]},
     ]
     return html.Div(
         style={
@@ -128,11 +136,11 @@ def _call_to_action():
         style={"textAlign": "center", "marginTop": "20px", "marginBottom": "48px"},
         children=[
             html.P(
-                "44% des Français pensent que l'UE existe à leurs dépens.",
+                "Seuls 35% des Français ont une image positive de l'UE.",
                 style={"color": C["text_secondary"], "fontSize": "1em", "marginBottom": "4px", "fontFamily": FONT},
             ),
             html.P(
-                "Les données montrent le contraire.",
+                "Que disent les données économiques ?",
                 style={"color": C["text"], "fontSize": "1em", "fontWeight": "600", "marginBottom": "24px", "fontFamily": FONT},
             ),
             html.Div(
@@ -178,21 +186,22 @@ def _pourquoi_ce_site():
                 style={"display": "flex", "gap": "24px", "flexWrap": "wrap"},
                 children=[
                     _stat_card(
-                        "44%",
-                        "des Français estiment que l'UE « existe aux dépens de la France ».",
-                        "Eurobaromètre, 2025",
+                        "65%",
+                        "des Français estiment que la France fait mieux face aux défis futurs "
+                        "à l'intérieur de l'UE.",
+                        "Eurobaromètre Standard 104, automne 2025",
                     ),
                     _stat_card(
-                        "30%",
-                        "des Français seulement ont une bonne image de l'Union européenne. "
-                        "C'est le taux le plus bas d'Europe.",
-                        "Eurobaromètre, 2025",
+                        "35%",
+                        "des Français seulement ont une image positive de l'Union européenne. "
+                        "C'est l'un des taux les plus bas de l'UE.",
+                        "Eurobaromètre Standard 105, printemps 2026",
                     ),
                     _stat_card(
                         "61%",
                         "des Français reconnaissent pourtant que la France a bénéficié "
                         "de son appartenance à l'UE.",
-                        "Eurobaromètre, 2025",
+                        "Eurobaromètre Standard 104, automne 2025",
                     ),
                 ],
             ),
@@ -249,8 +258,8 @@ def _quatre_sections():
         {
             "num": "01",
             "titre": "Calculez votre bénéfice personnel",
-            "texte": "En 30 secondes, découvrez combien l'Europe vous rapporte "
-                     "et combien vous perdriez en cas de Frexit.",
+            "texte": "En 30 secondes, obtenez un ordre de grandeur de ce que le marché unique "
+                     "vous apporte et de ce que vous coûterait un Frexit.",
             "lien": "/calculateur",
             "bouton": "Accéder au calculateur",
         },
@@ -266,17 +275,16 @@ def _quatre_sections():
             "num": "03",
             "titre": "Le miroir du Brexit",
             "texte": "Les Britanniques ont voté pour quitter l'UE en 2016. "
-                     "Neuf ans plus tard, le bilan est sans appel : entre 6 et 8% de PIB perdu.",
+                     "Une étude du NBER estime la perte entre 6 et 8% de PIB par habitant en 2025.",
             "lien": "/brexit",
             "bouton": "Voir le bilan du Brexit",
         },
         {
             "num": "04",
             "titre": "L'Europe près de chez vous",
-            "texte": "Combien votre région reçoit de fonds européens ? "
-                     "Quels sont les secteurs locaux qui dépendent du marché unique ?",
+            "texte": "Combien votre région reçoit-elle de fonds européens de cohésion sur 2021-2027 ?",
             "lien": "/carte",
-            "bouton": "Explorer la carte",
+            "bouton": "Voir les régions",
         },
     ]
 

@@ -2,6 +2,7 @@ from dash import html, register_page
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from styles import C, CARD_HIGHLIGHT, FONT
+from data.estimates import REGIONS, fonds_par_habitant, nombre
 
 register_page(__name__, path="/carte", name="Carte de France")
 
@@ -25,8 +26,8 @@ def layout():
                         "marginBottom": "12px", "marginTop": "0", "fontFamily": FONT,
                     }),
                     html.P(
-                        "Découvrez ce que l'Union européenne finance dans votre région, "
-                        "combien elle y rapporte, et ce que vous perdriez en cas de sortie.",
+                        "Découvrez combien votre région reçoit au titre des programmes européens "
+                        "de cohésion pour 2021-2027.",
                         style={
                             "color": C["text_secondary"], "fontSize": "1.1em",
                             "lineHeight": "1.6", "fontFamily": FONT,
@@ -63,7 +64,7 @@ def layout():
                     "padding": "24px",
                 },
                 children=[
-                    html.P("Données déjà disponibles pour chaque région :", style={
+                    html.P("Programmes régionaux FEDER, FSE+ et FTJ (part financée par l'UE)", style={
                         "color": C["text"], "fontSize": "14px", "fontWeight": "700",
                         "marginBottom": "16px", "fontFamily": FONT,
                     }),
@@ -72,8 +73,9 @@ def layout():
             ),
 
             html.P(
-                "Sources : Commission européenne, préfectures de région, INSEE. "
-                "Données estimées, à confirmer par les chiffres officiels.",
+                "Sources : europe-en-france.gouv.fr (montants), Insee via Régions de France (population 2025). "
+                "Ces montants n'incluent ni la PAC, ni Horizon Europe, ni Erasmus+, ni les fonds gérés par l'État. "
+                "Certains programmes couvrent aussi un massif ou un bassin voisin.",
                 style={
                     "color": C["muted"], "fontSize": "12px",
                     "marginTop": "16px", "fontFamily": FONT,
@@ -85,20 +87,13 @@ def layout():
 
 def _region_table():
     regions = [
-        ("Île-de-France", "3,2 Mds", "12,3 M", "~37 euros"),
-        ("Auvergne-Rhône-Alpes", "2,8 Mds", "8,1 M", "~49 euros"),
-        ("Nouvelle-Aquitaine", "3,1 Mds", "6,0 M", "~74 euros"),
-        ("Occitanie", "3,5 Mds", "5,9 M", "~85 euros"),
-        ("Hauts-de-France", "3,8 Mds", "6,0 M", "~91 euros"),
-        ("Grand Est", "2,9 Mds", "5,6 M", "~74 euros"),
-        ("Provence-Alpes-Côte d'Azur", "2,4 Mds", "5,1 M", "~67 euros"),
-        ("Bretagne", "2,6 Mds", "3,4 M", "~109 euros"),
-        ("Pays de la Loire", "2,1 Mds", "3,8 M", "~79 euros"),
-        ("Normandie", "2,3 Mds", "3,3 M", "~100 euros"),
-        ("Bourgogne-Franche-Comté", "2,7 Mds", "2,8 M", "~138 euros"),
-        ("Centre-Val de Loire", "2,2 Mds", "2,6 M", "~121 euros"),
-        ("Corse", "0,6 Mds", "0,34 M", "~252 euros"),
-        ("Outre-mer", "4,2 Mds", "2,2 M", "~273 euros"),
+        (
+            nom,
+            nombre(montant / 1e6) + " M€",
+            nombre(population / 1e6, 1) + " M",
+            "~" + nombre(fonds_par_habitant(nom)) + " euros",
+        )
+        for nom, (montant, population) in REGIONS.items()
     ]
 
     header_style = {
@@ -123,7 +118,7 @@ def _region_table():
             html.Thead(
                 html.Tr([
                     html.Th("Région", style=header_style),
-                    html.Th("Fonds UE (2021-2027)", style=header_style),
+                    html.Th("Part UE (2021-2027)", style=header_style),
                     html.Th("Population", style=header_style),
                     html.Th("Par habitant/an", style=header_style),
                 ]),
