@@ -29,7 +29,7 @@ def create_footer():
                 style={"color": C_MUTED, "fontSize": "13px", "marginBottom": "8px"},
             ),
             html.P(
-                "Sources : CEPII, Eurostat, BCE, NBER, CER, Bertelsmann Stiftung",
+                "Sources : Sénat, CEPII, Insee, NBER, OBR, Eurobaromètre",
                 style={"color": C_BORDER, "fontSize": "12px"},
             ),
         ],

@@ -32,13 +32,12 @@ def _header():
                 "color": C["muted"], "fontSize": "0.85em", "letterSpacing": "3px",
                 "fontWeight": "600", "marginBottom": "8px", "fontFamily": FONT,
             }),
-            html.H1("Transparence totale", style={
+            html.H1("D'où viennent nos chiffres", style={
                 "color": C["text"], "fontSize": "2.2em", "fontWeight": "700",
                 "marginBottom": "12px", "marginTop": "0", "fontFamily": FONT,
             }),
             html.P(
-                "Chaque chiffre de ce site est sourcé, vérifiable et reproductible. "
-                "Voici comment nous estimons l'impact économique de l'Union européenne pour la France.",
+                "D'où viennent les chiffres de ce site, comment ils sont calculés et quelles sont leurs limites.",
                 style={
                     "color": C["text_secondary"], "fontSize": "1.1em",
                     "lineHeight": "1.6", "fontFamily": FONT,
@@ -64,9 +63,8 @@ def _section_principes():
                     ),
                     _principe_card(
                         "02", "Sourcé",
-                        "Chaque estimation est accompagnée de ses sources académiques. "
-                        "Toutes les études citées sont publiées dans des revues à comité de lecture "
-                        "ou par des institutions reconnues (NBER, CEPII, BCE, Commission européenne).",
+                        "Les chiffres clés viennent d'institutions publiques ou de centres de recherche reconnus "
+                        "(Sénat, Insee, CEPII, NBER, OBR). Certaines études sont des documents de travail.",
                     ),
                     _principe_card(
                         "03", "Reproductible",
@@ -109,11 +107,14 @@ def _principe_card(num, titre, texte):
 def _section_sources_academiques():
     sources = [
         {
+            "utilisee": True,
             "auteurs": "Mayer, Vicard & Zignago (2018)",
             "institution": "CEPII",
             "titre": "The Cost of Non-Europe, Revisited",
             "apport": "Modèle de gravité structurel. Le marché unique a doublé les échanges intra-UE. "
-                      "Gains de bien-être estimés entre 3 et 7% du PIB.",
+                      "Gain pour la France : 3,4% de PIB par rapport à un simple accord de libre-échange, "
+                      "4,2% par rapport aux règles de l'OMC. Sans prise en compte des consommations "
+                      "intermédiaires : 1,2% et 1,4%.",
         },
         {
             "auteurs": "Fontagné & Yotov (2024)",
@@ -123,10 +124,11 @@ def _section_sources_academiques():
                       "L'agriculture est le secteur où les effets sont les plus forts.",
         },
         {
-            "auteurs": "Bloom, Bunn, Chen, Mizen, Smietanka & Thwaites (2025)",
+            "utilisee": True,
+            "auteurs": "Bloom, Bunn, Mizen, Smietanka & Thwaites (2025)",
             "institution": "NBER",
             "titre": "The Economic Impact of Brexit",
-            "apport": "Le Brexit a réduit le PIB britannique de 6 à 8%, l'investissement de 12 à 18%, "
+            "apport": "Le Brexit a réduit le PIB britannique par habitant de 6 à 8%, l'investissement de 12 à 18%, "
                       "l'emploi et la productivité de 3 à 4%.",
         },
         {
@@ -169,7 +171,16 @@ def _section_sources_academiques():
                     "lineHeight": "1.6", "marginBottom": "20px", "fontFamily": FONT,
                 },
             ),
-            html.Div([_source_card(s) for s in sources]),
+            html.Div([_source_card(s) for s in sources if s.get("utilisee")]),
+            html.P(
+                "Pour aller plus loin, d'autres travaux sur le sujet. Ils n'entrent pas dans les calculs du site "
+                "et nous n'avons pas encore revérifié les résultats résumés ici :",
+                style={
+                    "color": C["text_secondary"], "fontSize": "15px",
+                    "lineHeight": "1.6", "margin": "24px 0 20px 0", "fontFamily": FONT,
+                },
+            ),
+            html.Div([_source_card(s) for s in sources if not s.get("utilisee")]),
         ],
     )
 
@@ -212,12 +223,11 @@ def _section_donnees():
                     "borderRadius": "2px", "overflow": "hidden",
                 },
                 children=[
-                    _donnee_ligne("Eurostat", "Commerce, PIB, emploi, prix", "ec.europa.eu/eurostat", True),
-                    _donnee_ligne("CEPII (BACI)", "Commerce bilatéral détaillé (HS6)", "cepii.fr", False),
-                    _donnee_ligne("Banque de France / BCE", "Taux d'intérêt, IDE, balance des paiements", "banque-france.fr", True),
-                    _donnee_ligne("Commission européenne", "Budget UE, fonds par pays et par région", "commission.europa.eu", False),
-                    _donnee_ligne("INSEE", "Données nationales et régionales françaises", "insee.fr", True),
-                    _donnee_ligne("OCDE (TiVA)", "Valeur ajoutée dans le commerce international", "oecd.org", False),
+                    _donnee_ligne("Sénat (PLF 2027)", "Contribution nette de la France et fonds reçus en 2025", "senat.fr", True),
+                    _donnee_ligne("Insee", "PIB 2025 : 2 991,1 milliards d'euros ; population", "insee.fr", False),
+                    _donnee_ligne("L'Europe s'engage en France", "Programmes régionaux 2021-2027", "europe-en-france.gouv.fr", True),
+                    _donnee_ligne("Eurobaromètre", "Opinion des Français (n° 104 et 105)", "europa.eu/eurobarometer", False),
+                    _donnee_ligne("OBR", "Hypothèses sur le Brexit (mars 2026)", "obr.uk", True),
                 ],
             ),
         ],
@@ -253,45 +263,37 @@ def _section_calculateur():
     return html.Div(
         style={"marginBottom": "40px"},
         children=[
-            html.H2("Méthodologie du calculateur", style=_h2_style()),
-            html.P(
-                "Le calculateur personnel estime votre bénéfice via quatre canaux indépendants :",
-                style={
-                    "color": C["text_secondary"], "fontSize": "15px",
-                    "lineHeight": "1.6", "marginBottom": "16px", "fontFamily": FONT,
-                },
+            html.H2("Nos calculs", style=_h2_style()),
+            _methode_card(
+                "Le gain de 100 milliards d'euros",
+                "Le CEPII estime que le marché unique augmente le PIB français de 3,4%. "
+                "Appliqué au PIB de 2025 (2 991 milliards d'euros), cela donne environ 102 milliards par an. "
+                "L'hypothèse prudente de 1,2% donne environ 36 milliards. L'étude repose sur des données "
+                "de 2012 et 2014 : l'application au PIB de 2025 est notre calcul.",
             ),
             _methode_card(
-                "Canal 1 : Marché unique",
-                "Le bénéfice est estimé comme un pourcentage du revenu annuel, variable selon le secteur d'activité. "
-                "Les taux sont dérivés de l'exposition sectorielle au commerce intra-UE "
-                "(part des exports vers l'UE, intégration des chaînes de valeur). "
-                "Sources : CEPII, INSEE, Eurostat.",
+                "La comparaison avec la contribution nette",
+                "La contribution nette (9,5 milliards) est un solde budgétaire. Le gain du marché unique est "
+                "un supplément de PIB. Les comparer donne un ordre de grandeur, pas un taux de rendement. "
+                "Les fonds reçus de l'UE ne sont pas ajoutés au gain, car ils sont déjà déduits de la contribution nette.",
             ),
             _methode_card(
-                "Canal 2 : Effet prix",
-                "Le marché unique augmente la concurrence et réduit les prix à la consommation. "
-                "L'effet est estimé à 1,5% de la consommation annuelle du ménage "
-                "(environ 80% du revenu net). Sources : Commission européenne, BCE.",
+                "Le calculateur personnel",
+                "Nous appliquons à votre revenu les moyennes nationales : 0,31% du revenu national pour la "
+                "contribution nette, 1,2 à 3,4% pour le gain du marché unique. C'est une simplification : "
+                "nous supposons que coûts et gains se répartissent à proportion du revenu. "
+                "Votre secteur et votre région donnent des explications, mais ne changent pas le montant.",
             ),
             _methode_card(
-                "Canal 3 : Fonds européens régionaux",
-                "Les fonds européens (PAC, FEDER, FSE, Horizon Europe) reçus par chaque région "
-                "sont divisés par la population régionale pour obtenir un montant par habitant et par an. "
-                "Sources : Commission européenne, préfectures de région.",
+                "Les fonds par région",
+                "Part de l'UE dans les programmes régionaux FEDER, FSE+ et FTJ 2021-2027, "
+                "divisée par la population de 2025 puis par sept ans. "
+                "La PAC, la recherche, Erasmus+ et les fonds gérés par l'État ne sont pas inclus.",
             ),
             _methode_card(
-                "Canal 4 : Euro et taux d'intérêt",
-                "L'appartenance à la zone euro réduit les taux d'emprunt d'environ 1 point de pourcentage. "
-                "Pour les propriétaires avec un crédit en cours, l'économie annuelle est calculée sur la base "
-                "d'un crédit estimé à 5 ans de revenu net. Sources : BCE, Banque de France.",
-            ),
-            _methode_card(
-                "Contribution individuelle",
-                "La contribution nette de la France (environ 10 milliards d'euros par an) est répartie "
-                "entre les ménages de manière progressive, en tenant compte de la structure fiscale "
-                "(impôt sur le revenu, TVA). Les ménages les plus modestes contribuent moins, "
-                "les plus aisés davantage. Source : DGFiP, INSEE.",
+                "Ce que nous ne chiffrons pas",
+                "L'effet de l'euro sur les taux d'intérêt, les investissements étrangers et les accords commerciaux. "
+                "Faute d'estimation assez solide pour la France, nous préférons ne pas afficher de montant.",
             ),
         ],
     )
@@ -370,14 +372,14 @@ def _section_limites():
                     html.Ul(
                         style={"paddingLeft": "20px", "margin": "0"},
                         children=[
-                            _limite("Les estimations sectorielles et régionales reposent sur des moyennes. "
+                            _limite("Les estimations reposent sur des moyennes nationales. "
                                     "La réalité est plus nuancée et varie selon les entreprises et les territoires."),
                             _limite("Les scénarios de Frexit sont des projections basées sur des modèles économiques. "
                                     "L'issue réelle dépendrait des accords négociés et des politiques mises en place."),
                             _limite("Le calculateur personnel fournit des ordres de grandeur, pas des chiffres exacts. "
                                     "Il vise à illustrer les mécanismes économiques, pas à prédire un montant précis."),
-                            _limite("Les données régionales sur les fonds européens sont des estimations qui seront "
-                                    "affinées avec les données officielles de la Commission européenne."),
+                            _limite("Certains programmes régionaux couvrent aussi un massif ou un bassin voisin, "
+                                    "ce qui gonfle un peu le montant par habitant."),
                             _limite("Ce site est un projet de recherche en cours. Les méthodes et données seront "
                                     "actualisées au fur et à mesure de l'avancement des travaux."),
                         ],
